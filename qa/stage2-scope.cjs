@@ -13,4 +13,3 @@ assert.equal(strip(normal(current('dist/index.html'))),strip(normal(before('dist
 const files=fs.readdirSync(path.join(root,'dist/assets/garments'));assert.equal(files.length,21);checks++;
 for(const f of files)assert(fs.statSync(path.join(root,'dist/assets/garments',f)).size<250000);checks++;
 console.log(`${checks} Stage 02 scope/asset checks passed; approved opening, product data and existing bag/audio/payphone logic preserved.`);
-
