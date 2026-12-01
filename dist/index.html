@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111110"><meta name="description" content="AFTERHOURS. A concept uniform for the beautifully unscheduled. Explore Last Bus Home, a streetwear collection for the hours that are yours."><title>AFTERHOURS — Last Bus Home</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="header.css"><script src="app.js" defer></script></head>
+<body><a class="skip" href="#collection">Skip to collection</a>
+<header class="ah-header">
+  <div class="ah-brand">
+    <a class="ah-wordmark" href="#" aria-label="Afterhours home">
+      <img src="assets/header-wordmark.svg" width="366" height="64" alt="" fetchpriority="high">
+      <span class="ah-registered" aria-hidden="true">®</span>
+    </a>
+    <span class="ah-brand-caption" aria-hidden="true">INDEPENDENT / AFTER DARK</span>
+  </div>
+  <nav class="ah-nav" aria-label="Main">
+    <a href="#collection" class="ah-nav-link">
+      <span class="ah-nav-title"><span class="ah-nav-number">01 /</span> COLLECTION</span>
+      <span class="ah-nav-caption" aria-hidden="true">THE CURRENT ROTATION</span>
+    </a>
+    <a href="#story" class="ah-nav-link">
+      <span class="ah-nav-title"><span class="ah-nav-number">02 /</span> OUR HOURS</span>
+      <span class="ah-nav-caption" aria-hidden="true">NO EARLY NIGHTS</span>
+    </a>
+  </nav>
+  <div class="ah-inventory">
+    <button id="bag-open" class="ah-bag" aria-haspopup="dialog" aria-controls="bag-dialog">
+      <span class="ah-bag-caption" aria-hidden="true">PERSONAL INVENTORY</span>
+      <span class="ah-bag-main"><span class="ah-bag-label"><span class="ah-sr">Shopping </span>BAG<span class="ah-sr">, </span><span class="ah-bag-slash" aria-hidden="true"> /</span></span><span id="bag-count" aria-live="polite" aria-atomic="true">0</span><span class="ah-sr"> items</span></span>
+      <span class="ah-bag-foot" aria-hidden="true"><span class="ah-bag-bars"></span>ITEMS HELD</span>
+    </button>
+  </div>
+</header>
+<main><section class="hero" aria-labelledby="hero-title"><div class="hero-photo"></div><div class="hero-shade"></div><div class="hero-top"><span>INDEPENDENT CLOTHING. INDEFINITE HOURS.</span><span class="time">LATE AGAIN. <b>02:17</b></span></div><div class="hero-copy"><p class="eyebrow">LAST BUS HOME / THE DEBUT COLLECTION</p><h1 id="hero-title">Nothing good<br><span>happens early.</span></h1><p>For the long way home. The one more song.<br>The hours that are yours.</p><a class="button accent" href="#collection">Find your night uniform <span class="cross">+</span></a></div><div class="hero-foot"><span>EST. AFTER DARK</span><button class="sound" id="sound" aria-pressed="false">◌ &nbsp; Street sounds <span>OFF</span></button><span>SCROLL. STAY A WHILE.</span></div></section>
+<div class="ticker" aria-label="Open for the beautifully unscheduled"><div>OPEN LATE. STAY OUT. &nbsp; ✳ &nbsp; NO DRESS CODE. JUST YOURS. &nbsp; ✳ &nbsp; OPEN LATE. STAY OUT. &nbsp; ✳ &nbsp; NO DRESS CODE. JUST YOURS. &nbsp; ✳ &nbsp;</div></div>
+<section class="collection section" id="collection"><div class="section-top"><div><p class="eyebrow">THE LAUNDRETTE</p><h2>Your next<br>regular rotation.</h2></div><p>Heavy layers. Faded colours. Quiet details.<br>A little something to take into the night.</p></div><div class="collection-controls"><span>LAST BUS HOME — 02:17</span><div role="group" aria-label="Filter collection"><button class="filter active" data-filter="all" aria-pressed="true">All pieces</button><button class="filter" data-filter="layers" aria-pressed="false">Layers</button><button class="filter" data-filter="extras" aria-pressed="false">Extras</button></div></div><div class="products" id="products"></div><p class="concept-note">A fictional label, an actual mood. This is a concept store; prices and garments are illustrative.</p></section>
+<section class="story" id="story"><div class="story-art"><div class="clock">02<span>:</span>17</div><p>YOU MISSED THE LAST BUS.<br>YOU FOUND YOUR PEOPLE.</p><div class="ticket"><span>AFTERHOURS TRANSIT AUTHORITY</span><strong>NOWHERE<br>IN PARTICULAR.</strong><div>ONE WAY &nbsp; / &nbsp; NO EXPIRY</div><div class="barcode"></div><span>KEEP THIS PART OF THE NIGHT.</span></div><span class="art-bottom">SOME THINGS ARE BETTER UNPLANNED.</span></div><div class="story-copy"><p class="eyebrow">A LABEL FOR THE IN-BETWEEN</p><h2>The city clocks off.<br>We clock in.</h2><p>There’s a different kind of freedom after midnight. The streets get quieter. The conversations get better. You stop watching the time.</p><p>AFTERHOURS lives there. Comfortable, considered pieces for the people who take a detour. Made to feel like an old favourite from the very first late night.</p><button class="text-link" id="phone-open">Pick up the payphone <span>+</span></button><div class="story-stamp">NO EARLY<br>NIGHTS CLUB</div></div></section>
+<section class="closing section"><p class="eyebrow">NEXT STOP: FIRST LIGHT</p><h2>Same city.<br><em>Different hour.</em></h2><p>Every collection is a time and a place.<br>Tonight is only the beginning.</p><a class="button outline" href="#collection">Back to the laundrette <span class="cross">+</span></a><span class="sun-symbol" aria-hidden="true">✳</span></section>
+</main><footer><a class="logo" href="#">AFTERHOURS<span>®</span></a><div>FOR THE HOURS THAT ARE YOURS.</div><p>Concept label & store · No orders or payments taken.</p><button id="credits-open">The small print</button><span>© AFTERHOURS 2026</span></footer>
+<dialog id="product-dialog" class="product-dialog"><button class="close" aria-label="Close product">×</button><div id="product-detail"></div></dialog>
+<dialog id="bag-dialog" class="bag-dialog"><button class="close" aria-label="Close bag">×</button><p class="eyebrow">KEEP A LITTLE OF THE NIGHT</p><h2>Your bag.</h2><div id="bag-items"></div><div class="bag-total"><span>Subtotal</span><strong id="total">£0</strong></div><p class="concept-note">Concept store. Your bag stays on this device. Checkout and payments are not connected.</p><button class="button accent" id="continue">Keep exploring <span>+</span></button></dialog>
+<dialog id="phone-dialog" class="phone-dialog"><button class="close" aria-label="Hang up">×</button><p class="eyebrow">AFTERHOURS PAYPHONE / LINE 02</p><div class="phone-icon">☎</div><p class="eyebrow" id="caller"></p><blockquote id="message"></blockquote><button class="button accent" id="another-call">Another voice <span>+</span></button><p class="concept-note">Fictional voices from the late shift.</p></dialog>
+<dialog id="credits-dialog"><button class="close" aria-label="Close small print">×</button><p class="eyebrow">THE SMALL PRINT</p><h2>A world after dark.</h2><p>AFTERHOURS is an original fictional fashion concept. The garments, prices and stories demonstrate the experience; no real stock, orders or subscriptions are involved.</p><p>The campaign image was created with AI. Product illustrations were drawn for this site. Optional street ambience is synthesized in your browser.</p><p>Your bag is saved locally on your device. No personal information is collected by this storefront.</p></dialog>
+<div class="toast" role="status" id="toast"></div></body></html>
