@@ -5,23 +5,50 @@
     desktopDrops: 22, mobileDrops: 10,
     desktopBeads: 72, mobileBeads: 38,
     speed: 1, visibility: .88,
-    maxDpr: 1.5, maxPixels: 2400000, fps: 30
+    maxDpr: 1.5, maxPixels: 2400000, fps: 30,
+    mobileMaxDpr: 1, mobileMaxPixels: 650000
   });
   const hero = document.querySelector('.hero');
   const layer = document.querySelector('.hero-rain');
   const canvas = layer?.querySelector('canvas');
   const toggle = document.querySelector('#rain-toggle');
   if (!hero || !canvas) return;
-  let ctx;
-  try { ctx = canvas.getContext('2d', { alpha: true, desynchronized: true }); } catch {}
-  if (!ctx) { layer.dataset.renderer = 'fallback'; return; }
+  // Keep the photograph in CSS. This optional canvas never owns the backdrop.
+  let raf = 0, resizeRaf = 0, failed = false, resizeObserver, intersectionObserver;
+  const buffers = [canvas];
+  function fallback(reason) {
+    if (failed) return;
+    failed = true;
+    cancelAnimationFrame(raf); cancelAnimationFrame(resizeRaf);
+    raf = resizeRaf = 0;
+    resizeObserver?.disconnect(); intersectionObserver?.disconnect();
+    layer.dataset.renderer = 'fallback'; layer.dataset.motion = 'static';
+    layer.dataset.failure = reason;
+    if (toggle) toggle.hidden = true;
+    // Hide before releasing backing stores, including a potentially opaque/lost surface.
+    canvas.hidden = true;
+    for (const buffer of buffers) { try { buffer.width = 1; buffer.height = 1; } catch {} }
+  }
+  const guard = callback => (...args) => {
+    if (failed) return;
+    try { return callback(...args); } catch { fallback('render-error'); }
+  };
+  const makeCanvas = () => {
+    const buffer = document.createElement('canvas'); buffers.push(buffer); return buffer;
+  };
+  canvas.addEventListener('contextlost', () => fallback('context-lost'));
+  try {
+  // Normal compositing is essential for transparent water underneath DOM text.
+  const ctx = canvas.getContext('2d', { alpha: true, desynchronized: false });
+  const attributes = ctx?.getContextAttributes?.();
+  if (!ctx || attributes?.alpha === false || attributes?.desynchronized === true) { fallback('context-unavailable'); return; }
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   const image = new Image();
-  const staticLayer = document.createElement('canvas');
-  const scene = document.createElement('canvas');
+  const staticLayer = makeCanvas();
+  const scene = makeCanvas();
   const stat = staticLayer.getContext('2d');
   const sceneCtx = scene.getContext('2d');
-  if (!stat || !sceneCtx || typeof Path2D === 'undefined') return;
+  if (!stat || !sceneCtx || typeof Path2D === 'undefined') { fallback('unsupported-context'); return; }
   const shapes = [
     'M-.1-1C-.55-.9-1-.2-.83.55C-.7 1.1 .56 1.13 .86.5C1.04-.12 .4-.73-.1-1Z',
     'M.12-1C-.3-.87-.89-.25-.91.39C-.96 1.06 .35 1.14 .78.64C1.18.1 .65-.8 .12-1Z',
@@ -30,7 +57,7 @@
   ].map(p => new Path2D(p));
   // Prepaint the water surface once: curvature, a teal rim and a warm reflected edge.
   const skins = shapes.map(shape => {
-    const c = document.createElement('canvas'); c.width = 48; c.height = 80;
+    const c = makeCanvas(); c.width = 48; c.height = 80;
     const s = c.getContext('2d'); s.translate(24, 40); s.scale(21, 35);
     const fill = s.createLinearGradient(-1, -.8, 1, .9);
     fill.addColorStop(0, 'rgba(198,224,211,.48)');
@@ -43,7 +70,7 @@
     s.lineWidth = .085; s.lineCap = 'round'; s.strokeStyle = 'rgba(211,234,220,.8)'; s.stroke();
     return c;
   });
-  const trail = document.createElement('canvas'); trail.width = 12; trail.height = 180;
+  const trail = makeCanvas(); trail.width = 12; trail.height = 180;
   const tc = trail.getContext('2d'); const wet = tc.createLinearGradient(0, 0, 0, 180);
   wet.addColorStop(0, 'rgba(180,212,192,0)'); wet.addColorStop(.35, 'rgba(122,185,161,.08)');
   wet.addColorStop(1, 'rgba(192,222,200,.31)'); tc.fillStyle = wet;
@@ -51,7 +78,7 @@
   tc.lineTo(10, 180); tc.bezierCurveTo(8, 95, 7, 45, 6, 0); tc.fill();
   tc.strokeStyle = 'rgba(0,15,9,.12)'; tc.lineWidth = 1; tc.beginPath(); tc.moveTo(8, 55); tc.lineTo(10, 180); tc.stroke();
   let width = 0, height = 0, dpr = 1, drops = [], beads = [];
-  let raf = 0, resizeRaf = 0, last = 0, ready = false, visible = true, paused = false;
+  let last = 0, ready = false, visible = true, paused = false;
   let staticDirty = true;
   const random = (a, b) => a + Math.random() * (b - a);
   function resetDrop(d, initial) {
@@ -85,6 +112,7 @@
     staticDirty = false;
   }
   function draw() {
+    if (ctx.isContextLost?.()) { fallback('context-lost'); return; }
     if (staticDirty) paintStatic();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, width, height);
     ctx.drawImage(staticLayer, 0, 0, width, height);
@@ -114,19 +142,22 @@
     }
   }
   function frame(time) {
-    raf = requestAnimationFrame(frame);
+    raf = 0;
     const elapsed = time - last;
-    if (last && elapsed < 1000 / SETTINGS.fps) return;
+    if (last && elapsed < 1000 / SETTINGS.fps) { raf = requestAnimationFrame(runFrame); return; }
     const dt = last ? Math.min(.08, elapsed / 1000) : 0;
     last = time; update(dt); draw();
+    if (!failed) raf = requestAnimationFrame(runFrame);
   }
+  const runFrame = guard(frame);
   function reconcile() {
+    if (failed) return;
     const reduced = preference.matches;
-    toggle.hidden = reduced || !ready;
-    toggle.textContent = paused ? 'Resume rain' : 'Pause rain';
+    if (toggle) toggle.hidden = reduced || !ready;
+    if (toggle) toggle.textContent = paused ? 'Resume rain' : 'Pause rain';
     const run = ready && visible && !document.hidden && !paused && !reduced;
     layer.dataset.motion = reduced ? 'reduced' : paused ? 'paused' : run ? 'running' : 'suspended';
-    if (run && !raf) { last = 0; raf = requestAnimationFrame(frame); }
+    if (run && !raf) { last = 0; raf = requestAnimationFrame(runFrame); }
     if (!run && raf) { cancelAnimationFrame(raf); raf = 0; last = 0; }
     if (ready && !run) draw();
   }
@@ -134,9 +165,15 @@
     resizeRaf = 0;
     const box = hero.getBoundingClientRect();
     if (!box.width || !box.height || !image.naturalWidth) return;
-    width = box.width; height = box.height;
-    dpr = Math.min(devicePixelRatio || 1, SETTINGS.maxDpr, Math.sqrt(SETTINGS.maxPixels / (width * height)));
-    for (const c of [canvas, scene, staticLayer]) { c.width = Math.round(width * dpr); c.height = Math.round(height * dpr); }
+    // Include landscape phones/tablets without changing droplet counts or art direction.
+    const compact = box.width <= 1024 || matchMedia('(pointer: coarse)').matches;
+    const nextDpr = Math.min(devicePixelRatio || 1,
+      compact ? SETTINGS.mobileMaxDpr : SETTINGS.maxDpr,
+      Math.sqrt((compact ? SETTINGS.mobileMaxPixels : SETTINGS.maxPixels) / (box.width * box.height)));
+    if (ready && width === box.width && height === box.height && dpr === nextDpr) return;
+    cancelAnimationFrame(raf); raf = 0; last = 0;
+    width = box.width; height = box.height; dpr = nextDpr;
+    for (const c of [canvas, scene, staticLayer]) { c.width = Math.floor(width * dpr); c.height = Math.floor(height * dpr); }
     const photo = getComputedStyle(hero.querySelector('.hero-photo'));
     const px = parseFloat(photo.backgroundPositionX) / 100 || .72;
     const py = parseFloat(photo.backgroundPositionY) / 100 || .5;
@@ -149,17 +186,27 @@
     drops = Array.from({ length: mobile ? SETTINGS.mobileDrops : SETTINGS.desktopDrops }, () => { const d = {}; resetDrop(d, true); return d; });
     beads = Array.from({ length: mobile ? SETTINGS.mobileBeads : SETTINGS.desktopBeads }, () => { const b = {}; resetBead(b); return b; });
     staticDirty = true; ready = true; draw();
+    if (failed) return;
     layer.dataset.renderer = 'canvas'; layer.dataset.droplets = String(drops.length);
+    layer.dataset.buffer = `${canvas.width}x${canvas.height}`;
     reconcile();
   }
-  const queueResize = () => { if (!resizeRaf) resizeRaf = requestAnimationFrame(resize); };
-  if ('ResizeObserver' in window) new ResizeObserver(queueResize).observe(hero);
-  else window.addEventListener('resize', queueResize, { passive: true });
-  if ('IntersectionObserver' in window) new IntersectionObserver(entries => { visible = entries[0].isIntersecting; reconcile(); }).observe(hero);
-  document.addEventListener('visibilitychange', reconcile);
-  preference.addEventListener('change', reconcile);
-  toggle.addEventListener('click', () => { paused = !paused; reconcile(); });
-  image.onload = resize;
-  image.onerror = () => { layer.dataset.renderer = 'fallback'; toggle.hidden = true; };
+  const resizeSafely = guard(resize);
+  const reconcileSafely = guard(reconcile);
+  const queueResize = () => { if (!failed && !resizeRaf) resizeRaf = requestAnimationFrame(resizeSafely); };
+  if ('ResizeObserver' in window) { resizeObserver = new ResizeObserver(queueResize); resizeObserver.observe(hero); }
+  // Also catches DPR/orientation changes whose CSS box happens to be unchanged.
+  window.addEventListener('resize', queueResize, { passive: true });
+  if ('IntersectionObserver' in window) {
+    intersectionObserver = new IntersectionObserver(guard(entries => { visible = entries[0].isIntersecting; reconcile(); }));
+    intersectionObserver.observe(hero);
+  }
+  document.addEventListener('visibilitychange', reconcileSafely);
+  if (preference.addEventListener) preference.addEventListener('change', reconcileSafely);
+  else preference.addListener(reconcileSafely);
+  toggle?.addEventListener('click', guard(() => { paused = !paused; reconcile(); }));
+  image.onload = resizeSafely;
+  image.onerror = () => fallback('image-unavailable');
   image.src = 'assets/laundrette.png';
+  } catch { fallback('initialisation-error'); }
 })();

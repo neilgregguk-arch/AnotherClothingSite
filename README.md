@@ -51,4 +51,6 @@ The static site is served from `dist/` through Sites. This GitHub repository con
 
 Real-browser review covered 320, 375, 430, 768, 1024, 1440 and 1920px widths, plus a short desktop and mobile landscape. Separate continuous capture sessions exceeded 20 seconds on desktop and mobile. Keyboard focus, bag access/add/remove, audio controls and offscreen rain suspension were checked. Existing source and non-opening markup were compared against the preceding version.
 
-Run dependency-free lifecycle checks with `node qa/rain-lifecycle.cjs`. These 22 checks cover reduced motion, visibility changes, manual pause, offscreen suspension, fallback, mobile counts and the pixel cap. Canvas drawing is stubbed in these checks; they supplement the real-browser visual review. OS-level media preference emulation, physical-device performance, Safari and screen-reader verification remain outstanding.
+Stage 01.1 restores normal canvas compositing and adds guarded static recovery, resize deduplication and smaller mobile buffers. See [the diagnostic report](docs/STAGE_01_1_DIAGNOSTIC.md); physical-device confirmation remains outstanding.
+
+Run dependency-free lifecycle checks with `node qa/rain-lifecycle.cjs`. These 72 checks cover reduced motion, visibility changes, manual pause, offscreen suspension, fallback, mobile counts and the pixel cap. Canvas drawing is stubbed in these checks; they supplement the real-browser visual review. OS-level media preference emulation, physical-device performance, Safari and screen-reader verification remain outstanding.

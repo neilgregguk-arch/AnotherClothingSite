@@ -1,5 +1,6 @@
 /* Explicit campaign stack: photograph 0, treatment 1, wet glass 2, copy/header 4/5. */
 .hero .hero-rain{position:absolute;inset:0;z-index:2;overflow:hidden;contain:paint;pointer-events:none;user-select:none;background:url('assets/glass-fallback.svg') center/cover no-repeat}
 .hero .hero-rain[data-renderer='canvas']{background-image:none}
+.hero .rain-canvas[hidden],.hero .hero-rain[data-renderer='fallback'] .rain-canvas{display:none}
 .hero .rain-canvas{display:block;width:100%;height:100%;pointer-events:none}
 @media(forced-colors:active){.hero .hero-rain{display:none}}

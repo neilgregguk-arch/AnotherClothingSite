@@ -1,6 +1,6 @@
 # Current website screenshots
 
-Desktop and mobile captures for Stage 01 of [AFTERHOURS](https://afterhours-night-uniform.zakes.chatgpt.site), refreshed on 1 December 2026. All captures show the matching local Stage 01 build in a real browser. The published site was separately verified at desktop and mobile sizes; its screenshot service timed out during the final capture attempt.
+Desktop and mobile captures for Stage 01.1 of [AFTERHOURS](https://afterhours-night-uniform.zakes.chatgpt.site), refreshed on 1 December 2026. The four main captures show published version 7. Animation stages and sampled GIFs show the matching local build in a real browser. These are desktop-browser viewports, not physical mobile-device captures. See [the diagnostic report](../docs/STAGE_01_1_DIAGNOSTIC.md).
 
 Browser viewports: desktop 1440 × 1000 CSS pixels; mobile 375 × 812 CSS pixels. The bag is empty, all products are visible and optional sound is off. Captures exclude browser chrome and scrollbars. Hero views are exact crops of full-page captures; no page styling was changed for capture.
 
@@ -24,7 +24,7 @@ Browser viewports: desktop 1440 × 1000 CSS pixels; mobile 375 × 812 CSS pixels
 
 ## Motion capture and limits
 
-The browser exposes screenshots but no native video-recording capability. The GIFs therefore use real screenshots sampled over continuous sessions, rather than a native WebM/video recording. Desktop: 16 frames over 21.28 seconds, downscaled to 800px width. Mobile: 16 frames over 20.05 seconds downscaled to 360px width. Frame delays preserve the observed sampling intervals. The approximately 0.75–0.8 fps previews demonstrate changing bead positions and trails; they do not represent the live animation's smoothness or measure its frame rate. The renderer targets 30 fps. No generated or simulated recording frames were substituted.
+The browser exposes screenshots but no native video-recording capability. The GIFs therefore use real screenshots sampled over continuous sessions, rather than a native WebM/video recording. Desktop: 23 frames spanning approximately 29.4 seconds, downscaled to 800px width. Mobile: 25 frames spanning approximately 30.1 seconds, downscaled to 360px width. Frame delays preserve observed sampling intervals. These low-frame-rate previews demonstrate changing bead positions and trails; they do not represent live animation smoothness or measure its frame rate. The renderer targets 30 fps. No generated or simulated recording frames were substituted.
 
 ## Refresh policy
 
