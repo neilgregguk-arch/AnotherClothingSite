@@ -1,8 +1,8 @@
 # Current website screenshots
 
-Desktop captures of the [public AFTERHOURS site](https://afterhours-night-uniform.zakes.chatgpt.site), taken on 1 December 2026 from the current header-redesign version (source commit `85eb086`).
+Desktop and mobile captures of the [public AFTERHOURS site](https://afterhours-night-uniform.zakes.chatgpt.site), refreshed on 1 December 2026 after the subtraction refinement. These reflect the accompanying website source in `dist/`.
 
-Browser viewport: 1440 × 1000 CSS pixels. Captures exclude the browser scrollbar, giving a 1425px-wide page image. The bag is empty and optional sound is off. No page styling was changed for these captures.
+Browser viewports: desktop 1440 × 1000 CSS pixels; mobile 390 × 844 CSS pixels. The bag is empty, all products are visible and optional sound is off. Captures exclude browser chrome and scrollbars. No page styling was changed for these captures.
 
 ## Desktop
 
@@ -10,6 +10,13 @@ Browser viewport: 1440 × 1000 CSS pixels. Captures exclude the browser scrollba
 - [Full page](desktop/full-page.jpg)
 
 ![Current desktop header and hero](desktop/header-and-hero.jpg)
+
+## Mobile
+
+- [Header and hero](mobile/header-and-hero.jpg)
+- [Full page](mobile/full-page.jpg)
+
+![Current mobile header and hero](mobile/header-and-hero.jpg)
 
 ## Refresh policy
 

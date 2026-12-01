@@ -4,7 +4,7 @@ An atmospheric concept streetwear store, inspired by British late-night urban cu
 
 **Live website:** https://afterhours-night-uniform.zakes.chatgpt.site
 
-**Desktop screenshots:** [Current captures](screenshots/README.md)
+**Desktop and mobile screenshots:** [Current captures](screenshots/README.md)
 
 ## Run locally
 
@@ -28,7 +28,7 @@ No package installation or build step is required. Google Fonts requires interne
 - `serve.cjs` — dependency-free local preview server.
 - `.openai/hosting.json` — identity and static output configuration for the existing hosted Site.
 
-The latest iteration redesigns only the header, navigation and brand wordmark. Its custom vector lettering, numbered links and inventory bag label share a near-black, worn off-white and muted industrial yellow palette. Header styles are scoped to `.ah-header`; the original application logic and subsequent sections are preserved.
+The current refinement removes decorative metadata, numbered navigation, repeated slogans, product taglines and interface embellishments. The existing wordmark, campaign photography, main typography, Last Bus Home identity, product information and transit ticket narrative are retained. Header styles remain scoped to `.ah-header`; filters, size selection, the local shopping bag, ambience and payphone interactions remain functional.
 
 ## Concept-store behaviour
 
@@ -42,4 +42,4 @@ The static site is served from `dist/` through Sites. This GitHub repository con
 
 ## Validation
 
-The header was reviewed at 1440px, 1051px, 1050px, 768px, 390px and 320px, with no horizontal overflow. Keyboard traversal, focus visibility, dialog Escape/focus return, add/remove bag behaviour and persistence after reload were checked. Header text contrast exceeds 4.5:1, and reduced-motion styles are included. Full cross-browser and screen-reader testing remains outstanding.
+The refinement was reviewed on desktop, tablet and mobile, including 320px-wide screens. Collection filters, required size selection, bag totals, persistence after reload, item removal, ambience and payphone stories were checked in the browser. Keyboard focus, dialog Escape/focus return and reduced-motion CSS are preserved. The main wordmark and campaign image are unchanged. Full cross-browser and screen-reader testing remains outstanding.
