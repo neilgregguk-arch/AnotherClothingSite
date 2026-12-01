@@ -1,0 +1,60 @@
+/* Wet glass sits between the campaign photograph and the existing shade/copy.
+   Four small runners animate only transform and opacity; no JS or filters. */
+.hero-rain {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  contain: paint;
+  pointer-events: none;
+  user-select: none;
+}
+.hero-rain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('assets/window-rain.svg') center / cover no-repeat;
+  opacity: .7;
+}
+.hero-rain .rain-runner {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 3px;
+  height: 7px;
+  border-radius: 48% 48% 55% 55%;
+  border-top: 1px solid rgb(209 222 208 / .42);
+  border-left: 1px solid rgb(191 211 197 / .22);
+  border-bottom: 1px solid rgb(0 10 8 / .65);
+  background: rgb(12 28 22 / .18);
+  opacity: 0;
+  animation: glass-droplet var(--duration) linear var(--delay) infinite;
+}
+.hero-rain .rain-runner::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 5px;
+  width: 1px;
+  height: 46px;
+  background: linear-gradient(transparent, rgb(196 216 201 / .16));
+}
+.hero-rain .rain-runner:nth-child(1) { --x: 67%; --y: 16%; --duration: 29s; --delay: -11s; }
+.hero-rain .rain-runner:nth-child(2) { --x: 81%; --y: 39%; --duration: 37s; --delay: -25s; }
+.hero-rain .rain-runner:nth-child(3) { --x: 93%; --y: 9%; --duration: 43s; --delay: -17s; }
+.hero-rain .rain-runner:nth-child(4) { --x: 73%; --y: 61%; --duration: 31s; --delay: -4s; }
+@keyframes glass-droplet {
+  0%, 18% { opacity: 0; transform: translateY(0); }
+  26% { opacity: .65; transform: translateY(0); }
+  64% { opacity: .5; transform: translateY(110px); }
+  78%, 100% { opacity: 0; transform: translateY(155px); }
+}
+@media (max-width: 600px) {
+  .hero-rain::before { opacity: .5; }
+  .hero-rain .rain-runner:nth-child(1) { --x: 79%; }
+  .hero-rain .rain-runner:nth-child(2) { --x: 94%; }
+  .hero-rain .rain-runner:nth-child(n+3) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-rain .rain-runner { animation: none; transform: none; opacity: .35; }
+  .hero-rain .rain-runner::before { opacity: .3; }
+}

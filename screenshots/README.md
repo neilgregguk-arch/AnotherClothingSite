@@ -1,6 +1,6 @@
 # Current website screenshots
 
-Desktop and mobile captures of the [public AFTERHOURS site](https://afterhours-night-uniform.zakes.chatgpt.site), refreshed on 1 December 2026 after the subtraction refinement. These reflect the accompanying website source in `dist/`.
+Desktop and mobile captures of the [public AFTERHOURS site](https://afterhours-night-uniform.zakes.chatgpt.site), refreshed on 1 December 2026 after adding the subtle wet-glass hero effect. These reflect the accompanying website source in `dist/`. Still images show one moment of the rain; its slow movement is visible on the live site.
 
 Browser viewports: desktop 1440 × 1000 CSS pixels; mobile 390 × 844 CSS pixels. The bag is empty, all products are visible and optional sound is off. Captures exclude browser chrome and scrollbars. No page styling was changed for these captures.
 
