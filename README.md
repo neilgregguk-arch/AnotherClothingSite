@@ -4,6 +4,8 @@ An atmospheric concept streetwear store, inspired by British late-night urban cu
 
 **Live website:** https://afterhours-night-uniform.zakes.chatgpt.site
 
+**Desktop screenshots:** [Current captures](screenshots/README.md)
+
 ## Run locally
 
 Install Node.js, then run from this directory:
