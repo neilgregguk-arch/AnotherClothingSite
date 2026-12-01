@@ -1,0 +1,135 @@
+{
+  "hoodie-campaign": {
+    "source": "exec-259965b2-8d3b-4a80-a8f2-65ada083604f.png",
+    "width": 1024,
+    "height": 1536,
+    "variants": {
+      "160": {
+        "height": 240,
+        "bytes": 4008
+      },
+      "480": {
+        "height": 720,
+        "bytes": 30306
+      },
+      "1024": {
+        "height": 1536,
+        "bytes": 117436
+      }
+    }
+  },
+  "hoodie-front": {
+    "source": "exec-e90c5e91-8e76-4159-973c-f118987fedb1.png",
+    "width": 1024,
+    "height": 1536,
+    "variants": {
+      "160": {
+        "height": 240,
+        "bytes": 3750
+      },
+      "480": {
+        "height": 720,
+        "bytes": 30048
+      },
+      "1024": {
+        "height": 1536,
+        "bytes": 145614
+      }
+    }
+  },
+  "hoodie-detail": {
+    "source": "exec-15eb4ed3-8a10-4178-b440-5c2096c9786f.png",
+    "width": 1448,
+    "height": 1086,
+    "variants": {
+      "160": {
+        "height": 120,
+        "bytes": 1448
+      },
+      "480": {
+        "height": 360,
+        "bytes": 16398
+      },
+      "1024": {
+        "height": 768,
+        "bytes": 99654
+      }
+    }
+  },
+  "tee-front": {
+    "source": "exec-c7840a8d-0956-4c01-8db8-5b518380448d.png",
+    "width": 1024,
+    "height": 1536,
+    "variants": {
+      "160": {
+        "height": 240,
+        "bytes": 4486
+      },
+      "480": {
+        "height": 720,
+        "bytes": 43680
+      },
+      "1024": {
+        "height": 1536,
+        "bytes": 231218
+      }
+    }
+  },
+  "tee-detail": {
+    "source": "exec-833207da-5099-46dc-bf09-20286bbcf84d.png",
+    "width": 1448,
+    "height": 1086,
+    "variants": {
+      "160": {
+        "height": 120,
+        "bytes": 1804
+      },
+      "480": {
+        "height": 360,
+        "bytes": 24304
+      },
+      "1024": {
+        "height": 768,
+        "bytes": 213658
+      }
+    }
+  },
+  "cap-campaign": {
+    "source": "exec-f2d3f5a0-13ae-4367-b2a0-0ca0931bd076.png",
+    "width": 1448,
+    "height": 1086,
+    "variants": {
+      "160": {
+        "height": 120,
+        "bytes": 2630
+      },
+      "480": {
+        "height": 360,
+        "bytes": 18688
+      },
+      "1024": {
+        "height": 768,
+        "bytes": 83134
+      }
+    }
+  },
+  "cap-detail": {
+    "source": "exec-f070f45e-15c3-4908-902f-2db83b6f8e4a.png",
+    "width": 1448,
+    "height": 1086,
+    "variants": {
+      "160": {
+        "height": 120,
+        "bytes": 1984
+      },
+      "480": {
+        "height": 360,
+        "bytes": 20830
+      },
+      "1024": {
+        "height": 768,
+        "bytes": 93474
+      }
+    }
+  }
+}
