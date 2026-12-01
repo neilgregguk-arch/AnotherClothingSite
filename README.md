@@ -23,15 +23,19 @@ No package installation or build step is required. Google Fonts requires interne
 - `dist/index.html` — page markup and native dialogs.
 - `dist/style.css` — existing page styling.
 - `dist/header.css` — isolated header and navigation component styles.
-- `dist/rain.css` — hero-only wet-glass overlay, slow droplet motion and reduced-motion fallback.
+- `dist/opening.css` — Stage 01 campaign art direction, typography and responsive framing.
+- `dist/rain.css` — explicit foreground glass layer and static SVG fallback.
+- `dist/rain.js` — bounded Canvas 2D water simulation; density, speed and visibility settings are grouped at the top.
 - `dist/app.js` — collection filters, product details, size selection, local shopping bag, payphone stories and optional synthesized ambience.
 - `dist/assets/` — original campaign image, vector wordmark and texture assets.
 - `serve.cjs` — dependency-free local preview server.
 - `.openai/hosting.json` — identity and static output configuration for the existing hosted Site.
 
-The current refinement removes decorative metadata, numbered navigation, repeated slogans, product taglines and interface embellishments. The existing wordmark, campaign photography, main typography, Last Bus Home identity, product information and transit ticket narrative are retained. Header styles remain scoped to `.ah-header`; filters, size selection, the local shopping bag, ambience and payphone interactions remain functional.
+Stage 01 integrates the original SVG wordmark and clean, condensed navigation directly into the photograph. The campaign title becomes a lightly weathered editorial composition, with a serif Last Bus Home identity, clean supporting text and an underlined collection invitation. Mobile uses a dedicated photographic position that preserves the hooded figure and a three-line title composition. No slogans or decorative metadata have been reintroduced.
 
-The hero adds a restrained wet-glass layer between the photograph and the existing shade/copy. `dist/assets/window-rain.svg` reuses one droplet definition for a sparse static field. Four tiny CSS runners move vertically on staggered 29–43 second cycles; mobile shows only two. Only transform and opacity animate. The overlay is decorative, hidden from assistive technology, and ignores pointer events. `prefers-reduced-motion: reduce` disables the animation while retaining static droplets. It adds no JavaScript, filters, canvas or dependencies.
+Foreground water uses 22 moving droplets on desktop and 10 on mobile, plus cached stationary beads. Small inverted samples of the campaign photograph provide refraction; shaded water surfaces, irregular contours, tapering trails and bead merging provide depth. Rendering targets 30 fps with capped pixel ratio and buffer area. Animation pauses offscreen, when the document is hidden, for reduced-motion users, or through the Pause rain control. A static SVG remains available without JavaScript or a canvas context. No external runtime dependency was added.
+
+The campaign photograph and wordmark are unchanged. All later sections, the original base stylesheet, application logic and audio implementation are preserved. See [the Stage 01 review](docs/STAGE_01_REVIEW.md) for decisions, verification and limitations.
 
 ## Concept-store behaviour
 
@@ -45,6 +49,6 @@ The static site is served from `dist/` through Sites. This GitHub repository con
 
 ## Validation
 
-The refinement was reviewed on desktop, tablet and mobile, including 320px-wide screens. Collection filters, required size selection, bag totals, persistence after reload, item removal, ambience and payphone stories were checked in the browser. Keyboard focus, dialog Escape/focus return and reduced-motion CSS are preserved. The main wordmark and campaign image are unchanged. Full cross-browser and screen-reader testing remains outstanding.
+Real-browser review covered 320, 375, 430, 768, 1024, 1440 and 1920px widths, plus a short desktop and mobile landscape. Separate continuous capture sessions exceeded 20 seconds on desktop and mobile. Keyboard focus, bag access/add/remove, audio controls and offscreen rain suspension were checked. Existing source and non-opening markup were compared against the preceding version.
 
-For the rain layer, browser checks confirmed vertical animation, correct photo/rain/shade/copy ordering, pointer transparency, working hero CTA and ambience controls, and two visible runners without horizontal overflow on mobile. The static reduced-motion media rule was inspected; OS-level preference emulation was not used. The rain CSS and SVG together add less than 9 KB uncompressed.
+Run dependency-free lifecycle checks with `node qa/rain-lifecycle.cjs`. These 22 checks cover reduced motion, visibility changes, manual pause, offscreen suspension, fallback, mobile counts and the pixel cap. Canvas drawing is stubbed in these checks; they supplement the real-browser visual review. OS-level media preference emulation, physical-device performance, Safari and screen-reader verification remain outstanding.

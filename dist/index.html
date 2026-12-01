@@ -1,12 +1,25 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111110"><meta name="description" content="AFTERHOURS. A concept uniform for the beautifully unscheduled. Explore Last Bus Home, a streetwear collection for the hours that are yours."><title>AFTERHOURS — Last Bus Home</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="header.css"><link rel="stylesheet" href="rain.css"><script src="app.js" defer></script></head>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111110"><meta name="description" content="AFTERHOURS. A concept uniform for the beautifully unscheduled. Explore Last Bus Home, a streetwear collection for the hours that are yours."><title>AFTERHOURS — Last Bus Home</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="header.css"><link rel="stylesheet" href="opening.css"><link rel="stylesheet" href="rain.css"><script src="app.js" defer></script><script src="rain.js" defer></script></head>
 <body><a class="skip" href="#collection">Skip to collection</a>
 <header class="ah-header">
   <div class="ah-brand"><a class="ah-wordmark" href="#" aria-label="Afterhours home"><img src="assets/header-wordmark.svg" width="366" height="64" alt="" fetchpriority="high"><span class="ah-registered" aria-hidden="true">®</span></a></div>
   <nav class="ah-nav" aria-label="Main"><a href="#collection" class="ah-nav-link">Collection</a><a href="#story" class="ah-nav-link">Our hours</a></nav>
   <div class="ah-bag-wrap"><button id="bag-open" class="ah-bag" aria-haspopup="dialog" aria-controls="bag-dialog"><span><span class="ah-sr">Shopping </span>Bag<span class="ah-sr">, item count </span></span><span id="bag-count" aria-live="polite" aria-atomic="true">0</span></button></div>
 </header>
-<main><section class="hero" aria-labelledby="hero-title"><div class="hero-photo"></div><div class="hero-rain" aria-hidden="true"><span class="rain-runner"></span><span class="rain-runner"></span><span class="rain-runner"></span><span class="rain-runner"></span></div><div class="hero-shade"></div><div class="hero-copy"><p class="collection-name">Last Bus Home</p><h1 id="hero-title">Nothing good<br><span>happens early.</span></h1><p>For the long way home. The one more song.<br>The hours that are yours.</p><a class="button accent" href="#collection">Find your night uniform</a></div><div class="hero-foot"><button class="sound" id="sound" aria-pressed="false">Street sounds <span>Off</span></button></div></section>
+<main><section class="hero" aria-labelledby="hero-title">
+  <div class="hero-photo"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-rain" aria-hidden="true"><canvas class="rain-canvas"></canvas></div>
+  <div class="hero-copy">
+    <h1 id="hero-title"><span class="opening-line">Nothing good</span><span class="opening-line">happens <span class="opening-last">early.</span></span></h1>
+    <div class="opening-caption">
+      <p class="collection-name">Last Bus Home</p>
+      <p class="opening-support">For the long way home. The one more song.<br>The hours that are yours.</p>
+      <a class="campaign-link" href="#collection">Find your night uniform</a>
+    </div>
+  </div>
+  <div class="hero-foot"><button id="rain-toggle" class="rain-toggle" hidden>Pause rain</button><button class="sound" id="sound" aria-pressed="false">Street sounds <span>Off</span></button></div>
+</section>
 <section class="collection section" id="collection"><div class="section-top"><div><h2>Your next<br>regular rotation.</h2></div><p>Heavy layers. Faded colours. Quiet details.<br>A little something to take into the night.</p></div><div class="collection-controls"><div role="group" aria-label="Filter collection"><button class="filter active" data-filter="all" aria-pressed="true">All pieces</button><button class="filter" data-filter="layers" aria-pressed="false">Layers</button><button class="filter" data-filter="extras" aria-pressed="false">Extras</button></div></div><div class="products" id="products"></div><p class="concept-note">This is a concept store; prices and garments are illustrative.</p></section>
 <section class="story" id="story"><div class="story-art"><p>You missed the last bus.<br>You found your people.</p><div class="ticket"><span>AFTERHOURS TRANSIT AUTHORITY</span><strong>NOWHERE<br>IN PARTICULAR.</strong><div>ONE WAY &nbsp; / &nbsp; NO EXPIRY</div><span>KEEP THIS PART OF THE NIGHT.</span></div></div><div class="story-copy"><h2>The city clocks off.<br>We clock in.</h2><p>There’s a different kind of freedom after midnight. The streets get quieter. The conversations get better. You stop watching the time.</p><p>AFTERHOURS lives there. Comfortable, considered pieces for the people who take a detour. Made to feel like an old favourite from the very first late night.</p><button class="text-link" id="phone-open">Pick up the payphone</button></div></section>
 <section class="closing section"><h2>Same city.<br><em>Different hour.</em></h2><p>Every collection is a time and a place.<br>Tonight is only the beginning.</p><a class="button outline" href="#collection">Back to the laundrette</a></section>
