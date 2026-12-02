@@ -1,24 +1,25 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111110"><meta name="description" content="AFTERHOURS. A concept uniform for the beautifully unscheduled. Explore Last Bus Home, a streetwear collection for the hours that are yours."><title>AFTERHOURS — Last Bus Home</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="header.css"><link rel="stylesheet" href="opening.css"><link rel="stylesheet" href="rain.css"><link rel="stylesheet" href="collection.css"><script src="app.js" defer></script><script src="rain.js" defer></script></head>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111110"><meta name="description" content="AFTERHOURS. A concept uniform for the beautifully unscheduled. Explore Last Bus Home, a streetwear collection for the hours that are yours."><title>AFTERHOURS — Last Bus Home</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="header.css"><link rel="stylesheet" href="opening.css"><link rel="stylesheet" href="rain.css"><link rel="stylesheet" href="collection.css"><script src="app.js" defer></script><script src="hero-environment.js" defer></script><script src="rain.js" defer></script></head>
 <body><a class="skip" href="#collection">Skip to collection</a>
 <header class="ah-header">
   <div class="ah-brand"><a class="ah-wordmark" href="#" aria-label="Afterhours home"><img src="assets/header-wordmark.svg" width="366" height="64" alt="" fetchpriority="high"><span class="ah-registered" aria-hidden="true">®</span></a></div>
   <nav class="ah-nav" aria-label="Main"><a href="#collection" class="ah-nav-link">Collection</a><a href="#story" class="ah-nav-link">Our hours</a></nav>
   <div class="ah-bag-wrap"><button id="bag-open" class="ah-bag" aria-haspopup="dialog" aria-controls="bag-dialog"><span><span class="ah-sr">Shopping </span>Bag<span class="ah-sr">, item count </span></span><span id="bag-count" aria-live="polite" aria-atomic="true">0</span></button></div>
 </header>
-<main><section class="hero" aria-labelledby="hero-title">
+<main><section class="hero" aria-labelledby="hero-title" data-environment-paused="true">
   <div class="hero-photo"></div>
-  <div class="hero-shade"></div>
+  <div class="hero-shade"><div class="hero-lighting" aria-hidden="true"></div></div>
   <div class="hero-rain" aria-hidden="true"><canvas class="rain-canvas"></canvas></div>
   <div class="hero-copy">
     <h1 id="hero-title"><span class="opening-line">Nothing good</span><span class="opening-line">happens <span class="opening-last">early.</span></span></h1>
-    <div class="opening-caption">
-      <p class="collection-name">Last Bus Home</p>
-      <p class="opening-support">For the long way home. The one more song.<br>The hours that are yours.</p>
-      <a class="campaign-link" href="#collection">Find your night uniform</a>
-    </div>
   </div>
-  <div class="hero-foot"><button id="rain-toggle" class="rain-toggle" hidden>Pause rain</button><button class="sound" id="sound" aria-pressed="false">Street sounds <span>Off</span></button></div>
+  <div class="hero-foot">
+    <button id="rain-toggle" class="environment-control" hidden aria-label="Rain and lighting animation" aria-describedby="environment-note" aria-pressed="false" title="Pause rain and lighting">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19.3 14.5a4.5 4.5 0 0 0-1-8.8A6 6 0 0 0 6.8 7.1a4.4 4.4 0 0 0-1.5 8.4"/><path d="m8 15-1 3m6-3-1 4m6-4-1 3"/><path class="motion-slash" d="m3 3 18 18"/></svg>
+    </button>
+    <button class="sound environment-control" id="sound" aria-label="Street sounds" aria-pressed="false" title="Enable street sounds"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m11 5-5 4H3v6h3l5 4Z"/><g class="speaker-waves"><path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></g><path class="speaker-muted" d="m16 9 5 6m0-6-5 6"/></svg><span class="environment-sr" aria-hidden="true">Off</span></button>
+    <span id="environment-note" class="environment-sr">Pauses or resumes rain and electrical lighting together. Sound is controlled separately.</span><span id="environment-state" class="environment-sr" role="status"></span>
+  </div>
 </section>
 <section class="collection section laundrette" id="collection" aria-labelledby="collection-title">
   <div class="collection-intro"><h2 id="collection-title">The<br class="collection-break"> Laundrette.</h2><div class="collection-context"><p class="collection-edition">Last Bus Home</p><p>Heavy layers. Faded colours.<br>Quiet details.</p></div></div>

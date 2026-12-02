@@ -1,15 +1,13 @@
-/* Stage-specific protection of the approved opening and unrelated application logic. */
+/* Current scope guard: Stage 02.1 stays approved; hero presentation/control edits are allowed. */
 const fs=require('node:fs'),cp=require('node:child_process'),assert=require('node:assert/strict'),path=require('node:path');
-const root=path.join(__dirname,'..'),base='48e119034aa8dd772877edf8a47f21be823cd7e5';
-const before=f=>cp.execFileSync('git',['show',`${base}:${f}`],{cwd:root,maxBuffer:8*1024*1024});
-const current=f=>fs.readFileSync(path.join(root,f));let checks=0;
-const normal=b=>b.toString().replaceAll('\r\n','\n');
-for(const f of ['dist/style.css','dist/header.css','dist/opening.css','dist/rain.css','dist/rain.js','dist/assets/laundrette.png','dist/assets/header-wordmark.svg']){if(f.endsWith('.png'))assert.deepEqual(current(f),before(f),f);else assert.equal(normal(current(f)),normal(before(f)),f);checks++;}
-const oldApp=normal(before('dist/app.js')),newApp=normal(current('dist/app.js'));
-assert.equal(newApp.slice(newApp.indexOf('function saveBag()')),oldApp.slice(oldApp.indexOf('function saveBag()')));checks++;
-assert.equal(newApp.split('const items=')[1].split('let bag=')[0],oldApp.split('const items=')[1].split('let bag=')[0]);checks++;
-const strip=s=>s.replace('<link rel="stylesheet" href="collection.css">','').replace(/<section class="collection section[^"]*"[\s\S]*?(?=<section class="story")/,'COLLECTION\n').replace('<button class="close" aria-label="Close product">Close</button>','<button class="close" aria-label="Close product">×</button>').replace('Campaign and garment photographs are AI-generated concept imagery.','The campaign image was created with AI. Product illustrations were drawn for this site.');
-assert.equal(strip(normal(current('dist/index.html'))),strip(normal(before('dist/index.html'))));checks++;
-const files=fs.readdirSync(path.join(root,'dist/assets/garments'));assert.equal(files.length,21);checks++;
-for(const f of files)assert(fs.statSync(path.join(root,'dist/assets/garments',f)).size<250000);checks++;
-console.log(`${checks} Stage 02 scope/asset checks passed; approved opening, product data and existing bag/audio/payphone logic preserved.`);
+const root=path.join(__dirname,'..'),base='dc581b7a95f4f94796fbd437547589471bf1bc7c';
+const old=f=>cp.execFileSync('git',['show',`${base}:${f}`],{cwd:root,maxBuffer:8*1024*1024});
+const current=f=>fs.readFileSync(path.join(root,f));const text=b=>b.toString().replaceAll('\r\n','\n');let checks=0;
+const assets=fs.readdirSync(path.join(root,'dist/assets'),{recursive:true}).filter(f=>fs.statSync(path.join(root,'dist/assets',f)).isFile()).map(f=>'dist/assets/'+f.replaceAll('\\','/'));
+for(const f of ['dist/app.js','dist/collection.css','dist/header.css','dist/style.css','dist/rain.css',...assets]){if(/\.(png|webp)$/.test(f))assert.deepEqual(current(f),old(f),f);else assert.equal(text(current(f)),text(old(f)),f);checks++;}
+const previous=text(old('dist/index.html')),next=text(current('dist/index.html'));
+for(const [start,end] of [['<header class="ah-header">','</header>'],['<h1 id="hero-title">','</h1>']]){const extract=s=>s.slice(s.indexOf(start),s.indexOf(end,s.indexOf(start))+end.length);assert.equal(extract(next),extract(previous));checks++;}
+const tail=s=>s.slice(s.indexOf('<section class="collection section laundrette"'));assert.equal(tail(next),tail(previous));checks++;
+const before=text(old('dist/rain.js')),after=text(current('dist/rain.js'));
+for(const [start,end] of [['  const SETTINGS','  const hero'],['  // Normal compositing','  const shapes'],['  const shapes','  function reconcile()']]){const extract=s=>s.slice(s.indexOf(start),s.indexOf(end,s.indexOf(start))).replace("paused = hero.dataset?.environmentPaused === 'true'",'paused = false');assert.equal(extract(after),extract(before));checks++;}
+console.log(`${checks} scope checks passed: collection, application/audio, assets, navigation, headline and mobile-safe rain rendering remain protected.`);

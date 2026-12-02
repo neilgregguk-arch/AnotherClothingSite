@@ -11,7 +11,6 @@
   const hero = document.querySelector('.hero');
   const layer = document.querySelector('.hero-rain');
   const canvas = layer?.querySelector('canvas');
-  const toggle = document.querySelector('#rain-toggle');
   if (!hero || !canvas) return;
   // Keep the photograph in CSS. This optional canvas never owns the backdrop.
   let raf = 0, resizeRaf = 0, failed = false, resizeObserver, intersectionObserver;
@@ -24,7 +23,6 @@
     resizeObserver?.disconnect(); intersectionObserver?.disconnect();
     layer.dataset.renderer = 'fallback'; layer.dataset.motion = 'static';
     layer.dataset.failure = reason;
-    if (toggle) toggle.hidden = true;
     // Hide before releasing backing stores, including a potentially opaque/lost surface.
     canvas.hidden = true;
     for (const buffer of buffers) { try { buffer.width = 1; buffer.height = 1; } catch {} }
@@ -78,7 +76,7 @@
   tc.lineTo(10, 180); tc.bezierCurveTo(8, 95, 7, 45, 6, 0); tc.fill();
   tc.strokeStyle = 'rgba(0,15,9,.12)'; tc.lineWidth = 1; tc.beginPath(); tc.moveTo(8, 55); tc.lineTo(10, 180); tc.stroke();
   let width = 0, height = 0, dpr = 1, drops = [], beads = [];
-  let last = 0, ready = false, visible = true, paused = false;
+  let last = 0, ready = false, visible = true, paused = hero.dataset?.environmentPaused === 'true';
   let staticDirty = true;
   const random = (a, b) => a + Math.random() * (b - a);
   function resetDrop(d, initial) {
@@ -153,8 +151,6 @@
   function reconcile() {
     if (failed) return;
     const reduced = preference.matches;
-    if (toggle) toggle.hidden = reduced || !ready;
-    if (toggle) toggle.textContent = paused ? 'Resume rain' : 'Pause rain';
     const run = ready && visible && !document.hidden && !paused && !reduced;
     layer.dataset.motion = reduced ? 'reduced' : paused ? 'paused' : run ? 'running' : 'suspended';
     if (run && !raf) { last = 0; raf = requestAnimationFrame(runFrame); }
@@ -204,7 +200,8 @@
   document.addEventListener('visibilitychange', reconcileSafely);
   if (preference.addEventListener) preference.addEventListener('change', reconcileSafely);
   else preference.addListener(reconcileSafely);
-  toggle?.addEventListener('click', guard(() => { paused = !paused; reconcile(); }));
+  // The icon control owns environmental motion; rendering/fallback stay independent.
+  document.addEventListener('afterhours:environment-motion', guard(event => { paused = Boolean(event.detail.paused); reconcile(); }));
   image.onload = resizeSafely;
   image.onerror = () => fallback('image-unavailable');
   image.src = 'assets/laundrette.png';
