@@ -2,13 +2,12 @@
 .hero{isolation:isolate;height:100svh;min-height:720px;max-height:1280px;--opening-edge:5.6vw}
 .hero .hero-photo{z-index:0;transform:none;background-position:72% 52%;filter:saturate(.9) contrast(1.04)}
 .hero .hero-shade{z-index:1;background:linear-gradient(180deg,rgba(3,10,8,.78),transparent 180px),linear-gradient(90deg,rgba(3,10,8,.52),rgba(3,10,8,.12) 56%,transparent 76%),linear-gradient(0deg,rgba(3,9,7,.88),transparent 66%)}
-.hero .hero-lighting{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.hero .lighting-region{position:absolute;display:block;opacity:0;pointer-events:none}
 .hero .hero-copy{z-index:4;top:auto;bottom:clamp(130px,18vh,210px);left:var(--opening-edge);right:auto;width:min(1120px,82%);transform:none}
 .hero h1{font-family:'Barlow Condensed','Impact',sans-serif;font-weight:800;font-size:clamp(100px,min(10.7vw,18vh),190px);line-height:.81;letter-spacing:-.035em;text-transform:uppercase;transform:none;max-width:none;margin:0;mask-image:url('assets/campaign-ink.svg');mask-mode:luminance;mask-size:900px 500px;mask-repeat:repeat}
 .hero h1 .opening-line{display:block;color:var(--paper);white-space:nowrap}
 .hero h1 .opening-line:last-child{margin-left:4.4vw}
 .hero h1 .opening-last{display:inline;color:var(--paper)}
+.hero h1 .electrical-word,.hero h1 .electrical-letter{display:inline;color:inherit}
 .hero .hero-foot{z-index:4;left:auto;right:var(--opening-edge);bottom:22px;display:flex;align-items:center;gap:8px;letter-spacing:0}
 .hero .environment-control{display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;min-height:44px;padding:10px;background:none;border:0;color:#e5dfd2;cursor:pointer}
 .hero .environment-control[hidden]{display:none}
@@ -34,5 +33,5 @@
 @media(max-width:350px){.hero{--opening-edge:18px;min-height:750px}.hero h1{font-size:49px}}
 @media(min-width:701px) and (max-height:720px){.hero{min-height:580px}.hero .hero-copy{bottom:110px}.hero h1{font-size:clamp(84px,min(10vw,19vh),138px)}.hero .hero-foot{bottom:14px}}
 @media(max-width:900px) and (orientation:landscape) and (max-height:550px){.hero{min-height:360px}.hero .hero-copy{bottom:86px}.hero h1{font-size:clamp(68px,10.7vw,90px);line-height:.84}.hero h1 .opening-last{display:inline;font-size:inherit;margin:0}}
-@media(prefers-reduced-motion:reduce){.hero .lighting-region{opacity:0!important}}
-@media(forced-colors:active){.hero .hero-lighting{display:none}.hero .environment-control{color:ButtonText}.hero .environment-control:focus-visible{outline-color:Highlight}}
+@media(prefers-reduced-motion:reduce){.hero .electrical-letter{opacity:1!important}}
+@media(forced-colors:active){.hero .electrical-letter{opacity:1!important}.hero .environment-control{color:ButtonText}.hero .environment-control:focus-visible{outline-color:Highlight}}

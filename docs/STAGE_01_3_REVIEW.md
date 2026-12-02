@@ -1,5 +1,7 @@
 # Stage 01.3 — Environmental lighting calibration
 
+Historical review. The photographic lighting implementation and its tests are replaced by [Stage 01.4 electrical typography](STAGE_01_4_REVIEW.md). The approved hero design and rain are retained.
+
 Published version 12. 2 December 2026. [Live AFTERHOURS](https://afterhours-night-uniform.zakes.chatgpt.site).
 
 ## Calibrated appearance

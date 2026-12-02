@@ -1,6 +1,7 @@
 # Stage 01.2 — Environmental lighting and hero minimalism
 
-Historical implementation review. Lighting intensity and behaviour are superseded by [Stage 01.3](STAGE_01_3_REVIEW.md); composition and controls remain as described.
+Historical review. The photographic lighting implementation and its tests are replaced by [Stage 01.4 electrical typography](STAGE_01_4_REVIEW.md). The approved hero design and rain are retained.
+
 
 Published version 11. 2 December 2026. Live: https://afterhours-night-uniform.zakes.chatgpt.site
 
