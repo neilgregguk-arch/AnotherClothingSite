@@ -1,35 +1,33 @@
 # Current website screenshots
 
-[AFTERHOURS](https://afterhours-night-uniform.zakes.chatgpt.site), refreshed 2 December 2026. Opening and full-page captures show published version 13. Approved collection and product-detail views remain from Stage 02.1 / version 10 because those sections are unchanged. These are real desktop-browser captures, including responsive mobile viewports, not physical phone captures. [Stage 01.4 review](../docs/STAGE_01_4_REVIEW.md).
+[AFTERHOURS](https://afterhours-night-uniform.zakes.chatgpt.site), refreshed 2 December 2026. Opening and full-page captures show published version 14. Approved collection/product views remain from Stage 02.1 / version 10, because those sections are unchanged. These are desktop-browser captures, including responsive viewports, not physical phone captures. [Analogue signal review](../docs/STAGE_01_4_REVIEW.md).
 
-## Desktop — 1440 × 1000 viewport
+## Desktop - 1440 x 1000 CSS viewport
 
 - [Full page](desktop/full-page.jpg)
 - [Header and hero](desktop/header-and-hero.jpg)
-- Electrical typography examples: [baseline](desktop/rain-stage-1.jpg), [letter/group fault](desktop/rain-stage-2.jpg), [word fault](desktop/rain-stage-3.jpg)
-- [Sampled rain and typography GIF](desktop/rain-preview.gif)
-- Retained collection views: [collection](desktop/collection.jpg), [hoodie](desktop/product-hoodie.jpg), [tee](desktop/product-tee.jpg), [cap](desktop/product-cap.jpg)
+- Signal states: [tracking](desktop/signal-tracking.jpg), [tearing](desktop/signal-tearing.jpg), [ghost](desktop/signal-ghost.jpg), [compound](desktop/signal-compound.jpg)
+- [Sampled analogue/rain preview](desktop/rain-preview.gif)
+- Retained views: [collection](desktop/collection.jpg), [hoodie](desktop/product-hoodie.jpg), [tee](desktop/product-tee.jpg), [cap](desktop/product-cap.jpg)
 
-![Current opening, desktop](desktop/header-and-hero.jpg)
+![Current opening](desktop/header-and-hero.jpg)
 
-## Mobile — 375 × 812 viewport
+## Mobile - 375 x 812 CSS viewport
 
 - [Full page](mobile/full-page.jpg)
 - [Header and hero](mobile/header-and-hero.jpg)
-- Electrical typography examples: [baseline](mobile/rain-stage-1.jpg), [letter/group fault](mobile/rain-stage-2.jpg), [word fault](mobile/rain-stage-3.jpg)
-- [Sampled rain and typography GIF](mobile/rain-preview.gif)
-- Retained collection views: [collection](mobile/collection.jpg), [hoodie detail](mobile/product-detail.jpg)
+- Signal states: [tracking](mobile/signal-tracking.jpg), [tearing](mobile/signal-tearing.jpg), [ghost](mobile/signal-ghost.jpg), [compound](mobile/signal-compound.jpg)
+- [Sampled analogue/rain preview](mobile/rain-preview.gif)
+- Retained views: [collection](mobile/collection.jpg), [hoodie detail](mobile/product-detail.jpg)
 
-The published exports are 1425px wide on desktop and 360px on mobile after scrollbar gutters, from configured 1440px and 375px viewports. Scrollbar inclusion and content width can differ between capture modes. Hero crops are taken directly from the published full-page captures. The bag is empty and optional sound is off. No styling was changed for capture.
+Full-page/hero shots come from the live publication with the existing environmental control paused for a clean base view; motion was re-enabled afterward. The four signal-state stills show controlled held local inspection states of the matching build; the GIFs separately show actual animation without held frames. Browser scrollbar/export sizing can differ from configured CSS viewports. Bag is empty and sound is off. No capture-specific styling was added.
 
 ## Motion previews
 
-Stable rain-preview filenames now demonstrate rain and electrical typography from the matching local Stage 01.4 build. Desktop uses 15 actual viewport screenshots of a development-triggered word event, at 800px width, spanning about 6.42 seconds. It shows a normal animated fault and recovery, not a held state. Sampling intervals are preserved with a 300ms final frame hold. Mobile uses 20 actual normal-session screenshots spanning 28.111 seconds, at 360px preview width; playback spans about 28.07 seconds after the first frame. No generated or interpolated frames were substituted.
+Stable rain-preview filenames now contain analogue signal degradation and rain. Both GIFs show all four patterns using a local-only demonstration cadence: first event after 0.7 seconds and two-second quiet intervals, while production uses 2.2-3.8 seconds and 5-12 seconds. Desktop capture lasted 20.072 seconds with 116 actual frames; mobile lasted 20.002 seconds with 116 frames. Playback after the first sample is about 19.87 / 19.85 seconds, respectively. Desktop width is 800px; mobile width is 360px. Capture rate was approximately 5.8 sampled frames per second, sufficient to show several frames of these brief events.
 
-The longer normal desktop observation lasted 71.067 seconds and sampled four events covering every target size and recovery pattern. Mobile reached two faults. Stills are selected baseline, letter/group and word examples rather than chronological stages; the desktop word still comes from the development-triggered viewport sequence. Hero and full-page captures come from the live publication. Photograph lighting masks no longer exist.
-
-The browser had no native video recorder. These low-rate sampled GIFs show state changes; they do not measure live smoothness or rendering performance. The stable filenames avoid adding an archive of superseded effects. See the review for tests and limitations.
+A separate normal desktop session lasted 68.792 seconds, reached seven naturally scheduled events and sampled all four patterns. It includes a sampling gap between tool calls without reloading or pausing. No generated or interpolated frames were substituted. Native video recording was unavailable; sampled GIFs do not measure native frame rate or certify smoothness.
 
 ## Refresh policy
 
-Replace stable paths when their views change. Keep only current screenshots and explicitly retained approved views, without accumulating dated revisions. Git retains earlier image versions in commit history; stable filenames organize the working tree but do not cap historical repository size.
+Replace current views at stable paths. The six obsolete rain-stage electrical stills were removed in favour of named signal states. Retain only the current effect set and unchanged approved product/collection views, without accumulating dated revisions. Git keeps earlier image versions in commit history; stable paths organize the working tree but do not cap historical repository size.

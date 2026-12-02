@@ -1,67 +1,70 @@
-# Stage 01.4 — Electrical typography
+# Stage 01.4 - Analogue signal degradation
 
-Published version 13. 2 December 2026. [Live AFTERHOURS](https://afterhours-night-uniform.zakes.chatgpt.site).
+Published version 14. 2 December 2026. Live: https://afterhours-night-uniform.zakes.chatgpt.site
 
-## Creative change
+## Creative direction and reference
 
-Electrical faults now belong to the headline. The photographic lighting system, five SVG regions, image-coordinate mapping, reflection masks, resize handling and two-source scheduler are removed. The photograph and its original colour treatment remain stable. The rain renderer, including the physical-mobile compatibility fix, is unchanged.
+Electrical illumination simulation is replaced by intermittent analogue interference on the headline. The photograph establishes the stable setting; the title briefly breaks into horizontal fragments and recovers. Barlow Condensed, scale, staggered composition, off-white colour, responsive wrapping and distressed ink remain unchanged. No supporting copy or collection CTA returns.
 
-The Barlow Condensed font, scale, staggered layout, responsive wrapping, weathered off-white and distressed ink mask are retained. Inline spans identify each of the 23 letters, with natural spaces and punctuation retained as text. A scoped override prevents the base stylesheet's generic `h1 span` copper/inline-block rule from changing these wrappers. There are no new shadows, colours, outlines, transforms, images or dependencies.
+The primary reference is Steven Hoskins' [CSS Horror Flickering Text and Image Effect](https://codepen.io/hoskinshozzy/pen/jKRqXv). Its source and browser preview were reviewed. The relevant ideas are clipped layers, horizontal displacement and short bursts separated by quiet periods. This is an original implementation of those general techniques: no Pen source blocks, images, fonts, horror content, background animation or demonstration assets are incorporated. There is no runtime CodePen dependency. The reference is credited here; no third-party implementation was copied requiring a source-code licence or attribution notice.
 
-One circuit selects a single letter, two or three adjacent letters within one word, or one isolated word. Faults use a substantial dip, a low hold with recovery, or partial recovery followed by a slower second dip. Targets share one timeline within an event, so a cluster reads as one electrical interruption. No whole-headline blackout is possible. Letters retain residual intensity; the word-level floor is higher to retain readability.
+## Implementation and patterns
 
-## Configuration and lifecycle
+The semantic H1 contains the original two line spans and responsive `early.` span. Individual electrical-letter wrappers are removed. Three absolutely positioned visual copies use identical markup and the same scoped headline styling, including the ink mask. They share dimensions and responsive line breaks. Their parent is `aria-hidden`, non-interactive and excluded from text selection.
 
-`dist/hero-environment.js` keeps adjustable values at the top:
+For a displaced band, an even-odd polygon subtracts only that band from the primary title. A clipped copy replaces it and moves horizontally. Unaffected lettering stays stationary. This creates tearing rather than placing a duplicate over intact text. Replacement fragments are prepared before applying the original cut; an exception restores the H1 immediately. A ghost leaves the original untouched.
 
-| Parameter | Setting |
-| --- | --- |
-| First normal fault | 2.2–3.8 seconds |
-| Quiet interval after recovery | 10–22 seconds |
-| Single dip duration | 2.8–3.4 seconds |
-| Slow second-dip duration | 3.6–4.2 seconds |
-| Low hold duration | 3.0–3.8 seconds |
-| Minimum residual letter intensity | 0.12 opacity |
-| Minimum residual whole-word intensity | 0.28 opacity |
-| Depth variation | 0.92–1.00 of configured dimming |
-| Rest after cancellation | At least 1.5 seconds |
+| Pattern | Character | Duration | Maximum horizontal offset |
+| --- | --- | --- | --- |
+| Tracking | Two narrow slices moving in opposite directions | 1.15-1.40s | 0.13em |
+| Tearing | A pronounced section displaced and eased back | 1.25-1.50s | 0.20em |
+| Ghost | A faint offset portion of the title | 1.30-1.50s | 0.09em |
+| Compound | A tear, thin counter-shift and small ghost | 1.70-1.90s | 0.23em |
 
-Target size, target word and recovery pattern avoid immediate repeats. Position within a word, depth and duration also vary. The headline is fully lit for most of normal use. Only opacity changes: text and layout are never replaced or displaced. The rain remains independent during faults.
+Band placement, thickness, direction and duration vary. Compound events have lower selection weight; the previous pattern cannot repeat immediately. Ghost opacity is capped at 0.23. Solid fragments retain the original colour without brightness pulsing. At most 20% of title height is replaced by solid fragments, with a separate small ghost where appropriate. There is no complete headline disappearance.
 
-The existing weather button pauses rain and headline animation together. Its accessible name, description, native tooltip and status announcement now explain this. The SVG icons, placement, targets and separate audio behaviour are preserved. Pause, offscreen state, hidden document and reduced-motion/forced-colours preferences cancel the event and restore every letter to full opacity. Resuming schedules a fresh event. Unsupported animation leaves fully visible text while supported rain remains controllable. Initialization failure leaves the headline lit and the existing bootstrap keeps rain static. A mid-event resource exception cancels partially created animations, restores all letters and disables further typography faults.
+CSS keyframes make one outward displacement, a brief hold and clean recovery. No rapid direction-flip loops, permanent scanlines, RGB separation, substituted characters or whole-title shaking are used. JavaScript schedules events and configures static clips; it has no per-frame animation loop. Everything is clean between events. The photo, wordmark and navigation never receive interference.
 
-The new controller has one occasional timer and at most seven short opacity animations. It has no per-frame JavaScript loop, full-screen layer, image processing, permanent `will-change` allocation or resize observer.
+## Configuration, controls and resilience
 
-## Semantics and animation safety
+SETTINGS at the top of `dist/hero-environment.js` controls the first event (2.2-3.8 seconds), subsequent quiet time (5-12 seconds), durations, offsets, pattern weights, ghost opacity and a minimum 1.8-second rest after cancellation/manual triggering. Only one event can run. Keyframes are grouped at the end of `dist/opening.css`.
 
-The semantic H1 has the complete accessible name “Nothing good happens early.” Its two visual line containers are hidden from the accessibility tree so individual letter spans are not announced. The actual words remain selectable DOM text; there is no duplicate hidden sentence or generated text. Native page copying returned the complete headline with natural line breaks, and the browser accessibility tree exposed one named H1 without letter children. Screen-reader speech itself was not tested.
+The existing weather icon pauses rain and analogue interference. Its accessible name, description, tooltip and announcement are updated. Icons, placement, 44px targets and focus styling remain. Audio stays separate and opt-in, using unchanged application code.
 
-All affected letters animate in phase under one event scheduler. Events cannot overlap. The shortest changing keyframe segment is 540ms, and the two dips of the slower pattern are at least 1.512 seconds apart. Normal events have at least ten seconds of fully lit rest; cancellation/development triggering also has a 1.5-second guard. No opacity exceeds one, no letters disappear completely, and the wordmark/navigation remain steady. This constrains the combined headline effect below the frequency limit described in [W3C's WCAG 2.3.1 guidance](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold), rather than relying on affected area or a pause button alone. No formal hardware flash-analysis or whole-site certification was performed.
+Pause, reduced motion, forced colours, offscreen and hidden-document states cancel pending/active interference, remove the H1 clip and hide the copies. Reduced-motion/forced-colours CSS independently enforces the clean state. Unsupported clipping or unavailable effect styling leaves the primary title intact while supported rain remains controllable. Complete initialization failure uses the existing static-rain bootstrap. Partial layer-configuration failure restores all layers and the original H1.
+
+Per-letter dimming, electrical configuration/patterns, old development triggers and electrical tests are removed. Photographic masks, reflection mapping and source scheduling remain absent. No canvas, video, image processing, blend mode, new filter, font or dependency is added. Copies occupy only the headline region and are hidden outside events. No permanent `will-change` promotion or new full-scene buffer is used. The Stage 01.1 rain renderer and mobile safeguards are byte-for-byte unchanged. GPU memory and hardware performance were not benchmarked.
+
+## Accessibility and flashing assessment
+
+The browser accessibility tree exposes one complete named H1 and excludes active copies. Native copying returns the headline once, with natural line breaks. Visual layers use `pointer-events:none` and `user-select:none`; they do not become additional selectable content. Screen-reader speech was not tested.
+
+All fragments are coordinated as one event. Each solid band makes one spatial excursion and returns; a ghost has one low-opacity appearance/recovery. Bands are vertically separated, the main text does not undergo brightness cycling and events cannot overlap. Normal events have at least five seconds of stable rest. The assessment follows [W3C WCAG 2.3.1 guidance](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold): limit flash frequency or remain below applicable thresholds. The reviewed effect contains no rapid white/red pulses, full-screen flashes or continuous flicker. Spatial movement still changes edge luminance, so this is a design/source and browser assessment, not formal pixel-level flash certification. Hardware flash analysis and a full accessibility audit remain outstanding.
 
 ## Verification
 
-- `node qa/hero-typography.cjs`: 904 checks for target bounds, adjacent groups, isolated words, residual floors, varied depth/duration/patterns, slow transitions, no overlap, cancellation rest, scheduler errors and real-controller execution in a stubbed DOM. Controller checks exercise keyboard-equivalent clicks, reduced motion, forced colours, offscreen/hidden states, unsupported animation, initialization failure and partial animation creation failure.
-- `node qa/rain-lifecycle.cjs`: all 75 existing checks pass. The actual rain script remains unchanged.
-- `node qa/stage2-scope.cjs`: 40 comparisons protect approved typography/layout declarations, photography, assets, rain, navigation, audio/application logic, collection and later markup. The obsolete photographic lighting tests were removed and replaced with typography tests.
+- `node qa/hero-signal.cjs`: 509 checks covering band/displacement bounds, rarer compound weighting, variation/non-repetition, non-overlap/rest scheduling, controls, preferences, hidden/offscreen lifecycle, public query isolation, unsupported CSS/styles, initialization failure and partial configuration recovery. Controller lifecycle tests execute the real source with DOM/style stubs.
+- `node qa/rain-lifecycle.cjs`: 75 existing checks pass; the renderer remains unchanged.
+- `node qa/stage2-scope.cjs`: 42 comparisons protect headline layout/type/mask/framing declarations, identical duplicate markup, rain, application/audio, shopping, navigation, collection and original assets.
 
-Before/after browser measurements covered 320 × 760, 375 × 812, 430 × 932, 768 × 1024, 844 × 390, 1440 × 1000 and 1920 × 1080. H1 and line-box positions and dimensions match the baseline. Inline “early.” measurements differ by no more than 0.063px of rounding in desktop/tablet layouts. Mobile framing and wrapping are preserved; no horizontal overflow appeared in reviewed layouts.
+Before/after browser measurements covered 320x760, 375x812, 430x932, 768x1024, 844x390, 1440x1000 and 1920x1080 viewports. H1 position/dimensions and line boxes match after accounting for scroll. Removing the old letter wrappers changes inline `early.` metrics by at most 0.063px of rounding. All four peak patterns were inspected on desktop/mobile with no horizontal overflow. Copies inherit the same responsive rules; interference does not change layout dimensions.
 
-A normal desktop session lasted 71.067 seconds with 38 sampled full-page frames. It reached four faults and sampled all three target sizes and all three patterns. A separate 28.111-second mobile session sampled 20 frames, reaching a word fault and an adjacent-letter fault. Initialized rain samples remained running. The photograph remained present and the headline recovered. Full-page screenshot sampling is coarse and is not a continuous recording of animation smoothness. A separate viewport sequence of a local development-triggered word fault confirmed visible dimming down to the 0.28 word floor and full recovery in live rendering.
+A normal desktop session lasted 68.792 seconds, sampling 326 viewport frames. It reached seven naturally scheduled events covering all four patterns. Rain remained running in every sample. The photograph stayed present and the title recovered between events. There was a sampling gap between tool calls, without reload/pause during the session.
 
-Held local targets confirmed the residual appearance. Keyboard pause immediately returned all letters to full opacity, paused rain, updated pressed state and retained visible focus. Scrolling away restored fully lit text and suspended both effects; returning resumed them. Audio toggled separately. Navigation and cap add/remove worked with a £28 subtotal; the bag was restored to empty and sound off. No application console errors appeared in reviewed states.
+Separate desktop/mobile demonstrations lasted 20.072 and 20.002 seconds, with 116 actual frames each (about 5.8 sampled frames per second). Both show all four patterns. These use normal CSS animations with a local-only two-second quiet interval so all patterns can be reviewed quickly. Production timing remains 5-12 seconds. There are no generated/interpolated frames or held states in the GIFs. Native video recording was unavailable; sampled previews demonstrate events, not native frame rate or physical-device smoothness.
 
-Separate local browser fixtures exercised reduced-motion branches, unavailable animation and initialization exceptions. They left fully lit text and the original photo visible, with static rain when appropriate. These are injected fixtures, not actual OS preference switching. Hidden-document transitions and partial animation failure were checked by executing the controller with DOM/animation stubs, not through a physical device.
+Keyboard pause restored `clip-path:none`, hid copies and paused rain with accurate state and visible focus. Scrolling to the story suspended both effects and restored the clean title; returning resumed them. Active-copy accessibility and selection checks passed. Audio toggled separately. Cap add/remove produced the correct GBP28 subtotal; bag and audio were restored to empty/off. No console errors appeared in reviewed states.
 
-Published version 13 was checked separately. It exposes 23 visual letter spans, the updated motion label and no photographic masks. Rain ran normally, all three garment images loaded, and keyboard pause restored full lettering and paused rain. Desktop/mobile full-page captures were refreshed from that publication; the mobile view had no horizontal overflow, the bag was empty and audio off. No console errors appeared.
+Browser fixtures exercised reduced-motion branches, unsupported clipping and initialization failure. Each left the original headline and photo visible with appropriate rain behaviour. These are injected fixtures, not actual OS preference switching. Hidden-document transitions and partial failure are covered by controller tests, not physical background-tab testing.
 
-## Local inspection and previews
+Published version 14 was checked separately: three signal copies were present, old letter/mask elements were absent, all three garment photos loaded, and the new control restored a clean title and paused rain. Desktop/mobile captures were taken with the existing motion pause for a clean base view, then motion was re-enabled. The mobile page had no horizontal overflow, bag was empty, sound off and no console errors appeared.
 
-Loopback-only URLs `?type-test=letter`, `?type-test=adjacent` and `?type-test=word` trigger an isolated target after initialization. Add `&hold=1` to inspect its residual state. These parameters are ignored on the public hostname. Old photographic `lighting-test` parameters no longer have an effect.
+## Inspection and deliverables
 
-The stable screenshot paths are refreshed. Desktop's sampled GIF uses 15 actual viewport screenshots of a development-triggered word event, with normal animation and no held state. Playback is approximately 6.42 seconds, preserving sample intervals with a 300ms final frame hold. Mobile's sampled GIF uses the 20 normal-session frames, spanning about 28.07 seconds. The desktop preview uses 800px width; mobile uses 360px. No generated or interpolated frames were substituted. A native video recorder was unavailable. Sampled GIFs demonstrate the fault and recovery but do not measure live smoothness or frame rate. Stills are selected baseline, letter/group and word-fault examples, not chronological stages; the desktop word still comes from the development-triggered sequence. Collection/product captures remain the unchanged approved views.
+Loopback-only `?signal-test=tracking`, `tearing`, `ghost` or `compound` triggers that pattern; `&hold=1` holds its inspection state. `?signal-test=demo` cycles all four at a short review interval. Queries are ignored on the public hostname and add no visible controls. Old electrical `type-test` and photographic `lighting-test` parameters are removed.
 
-Physical-mobile compatibility and GPU performance, Safari, actual OS media-preference changes, screen-reader speech and formal flash analysis remain unverified. Desktop-browser responsive viewports do not constitute physical-device verification.
+Current desktop/mobile full-page and hero captures are refreshed. Named `signal-tracking.jpg`, `signal-tearing.jpg`, `signal-ghost.jpg` and `signal-compound.jpg` show held local inspection states; animated sequences separately demonstrate movement. Six obsolete `rain-stage-*` electrical stills are removed. Stable `rain-preview.gif` paths now show actual analogue interference with rain, approximately 19.87 seconds desktop and 19.85 seconds mobile after the first sample. Intervals are preserved. Approved collection/product views remain unchanged.
 
-## Files
+Physical mobile hardware, Safari, OS preference switching, screen-reader speech, GPU performance and formal flash analysis remain unverified. Desktop responsive viewports are not physical-mobile verification.
 
-Production: `dist/index.html`, `dist/opening.css`, `dist/hero-environment.js`. Tests: new `qa/hero-typography.cjs`, updated `qa/stage2-scope.cjs`, removed `qa/hero-lighting.cjs`. Documentation: README, this review, supersession notes in the prior lighting reviews and the screenshot index. Current full-page/hero stills, effect-state stills and sampled GIFs replace existing paths. `dist/rain.js`, `dist/rain.css`, `dist/app.js`, header/base/collection styling and all photographs remain unchanged.
+Production files: `dist/index.html`, `dist/opening.css`, `dist/hero-environment.js`. Tests: new `qa/hero-signal.cjs`, updated `qa/stage2-scope.cjs`, removed `qa/hero-typography.cjs`. Documentation: this replacement review, README, prior supersession labels and screenshot index. Screenshots/previews replace the current effect set. All unrelated application sections and assets are preserved.
