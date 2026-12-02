@@ -26,7 +26,7 @@ No package installation or build step is required. Google Fonts requires interne
 - `dist/opening.css` — Stage 01 campaign art direction, typography and responsive framing.
 - `dist/rain.css` — explicit foreground glass layer and static SVG fallback.
 - `dist/rain.js` — bounded Canvas 2D water simulation; density, speed and visibility settings are grouped at the top.
-- `dist/collection.css` — scoped paper editorial and photographic product-dialog styles.
+- `dist/collection.css` — scoped night-stock editorial and photographic product-dialog styles.
 - `dist/app.js` — photographic catalogue/gallery, retained filter capability, size selection, local shopping bag, payphone stories and optional synthesized ambience.
 - `dist/assets/` — original campaign image, vector wordmark, textures and responsive generated garment photography.
 - `serve.cjs` — dependency-free local preview server.
@@ -58,6 +58,10 @@ Run dependency-free lifecycle checks with `node qa/rain-lifecycle.cjs`. These 72
 
 ## Stage 02 — The Laundrette
 
-An aged-paper photographic editorial replaces the three illustrated cards. Seven original garment photographs have responsive WebP variants; the flagship hoodie leads an asymmetric spread. Native product dialogs offer labelled image views, keyboard navigation, existing sizing and bag behaviour. Visible filters are removed while category data/filter capability remain.
+An atmospheric photographic editorial replaces the three illustrated cards. Seven original garment photographs have responsive WebP variants; the flagship hoodie leads an asymmetric spread. Native product dialogs offer labelled image views, keyboard navigation, existing sizing and bag behaviour. Visible filters are removed while category data/filter capability remain.
 
 See [the review](docs/STAGE_02_REVIEW.md), [image prompts](docs/STAGE_02_IMAGE_PROMPTS.md) and [asset manifest](docs/STAGE_02_ASSETS.json). Run `node qa/stage2-scope.cjs` for the 12 approved-source and asset checks (requires the Git checkout and its reference commit). Real-browser checks covered all seven requested widths and landscape; physical-device testing remains outstanding.
+
+## Stage 02.1 — The night continues
+
+The collection now uses blackened stock, charcoal and oxidised green with weathered off-white type and restrained copper controls. A collection-owned tonal transition joins the pavement, while the existing photography supplies the light. Product dialogs share the dark material treatment. All imagery, application code, opening styles and unrelated sections are unchanged. See [the refinement review](docs/STAGE_02_1_REVIEW.md).

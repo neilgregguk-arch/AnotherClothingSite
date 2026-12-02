@@ -1,8 +1,8 @@
 # Current website screenshots
 
-Stage 02 of [AFTERHOURS](https://afterhours-night-uniform.zakes.chatgpt.site), refreshed 1 December 2026. The full-page, collection and product-detail captures show published version 8 in a real browser. These are desktop-browser viewports, not physical phone captures. [Stage 02 review](../docs/STAGE_02_REVIEW.md).
+Stage 02.1 of [AFTERHOURS](https://afterhours-night-uniform.zakes.chatgpt.site), refreshed 2 December 2026. The full-page, collection and product-detail captures show published version 10 in a real browser. These are desktop-browser viewports, not physical phone captures. [Stage 02.1 review](../docs/STAGE_02_1_REVIEW.md).
 
-## Stage 02 desktop — 1440 × 1000 CSS pixels
+## Stage 02.1 desktop — 1440 × 1000 CSS pixels
 
 - [Full page](desktop/full-page.jpg)
 - [The Laundrette collection](desktop/collection.jpg)
@@ -12,7 +12,7 @@ Stage 02 of [AFTERHOURS](https://afterhours-night-uniform.zakes.chatgpt.site), r
 
 ![The Laundrette, desktop](desktop/collection.jpg)
 
-## Stage 02 mobile viewport — 375 × 812 CSS pixels
+## Stage 02.1 mobile viewport — 375 × 812 CSS pixels
 
 - [Full page](mobile/full-page.jpg)
 - [The Laundrette collection](mobile/collection.jpg)
@@ -24,7 +24,7 @@ Collection views are exact crops of the full-page captures. Dialog views show th
 
 ## Retained approved opening — Stage 01.1 / version 7
 
-These assets remain unchanged because Stage 02 does not alter the opening:
+These assets remain unchanged because Stage 02.1 does not alter the opening:
 
 - Desktop [header and hero](desktop/header-and-hero.jpg); rain stages [arrival](desktop/rain-stage-1.jpg), [middle](desktop/rain-stage-2.jpg), [later](desktop/rain-stage-3.jpg); [sampled rain GIF](desktop/rain-preview.gif).
 - Mobile [header and hero](mobile/header-and-hero.jpg); rain stages [arrival](mobile/rain-stage-1.jpg), [middle](mobile/rain-stage-2.jpg), [later](mobile/rain-stage-3.jpg); [sampled rain GIF](mobile/rain-preview.gif).

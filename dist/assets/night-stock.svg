@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1800" viewBox="0 0 1600 1800" preserveAspectRatio="none">
+  <defs>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" seed="19" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <filter id="stock"><feTurbulence type="fractalNoise" baseFrequency=".008 .018" numOctaves="2" seed="7" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <linearGradient id="arrival" x2="0" y2="1"><stop stop-color="white" stop-opacity="0"/><stop offset=".12" stop-color="white"/></linearGradient>
+    <mask id="fade"><rect width="1600" height="1800" fill="url(#arrival)"/></mask>
+  </defs>
+  <g mask="url(#fade)"><rect width="1600" height="1800" filter="url(#stock)" opacity=".026"/><rect width="1600" height="1800" filter="url(#grain)" opacity=".075"/></g>
+</svg>
